@@ -139,6 +139,7 @@ const Members = () => (
               src={member.image}
               alt={`${member.fullName} (${member.name}) — ${member.instrument} in Strident`}
               fill
+              loading="eager"
               sizes="(max-width: 540px) 92vw, (max-width: 1024px) 46vw, 270px"
               style={{ objectFit: "cover", objectPosition: "center top" }}
             />

@@ -257,7 +257,7 @@ const Gigs = () => {
       </CountNote>
 
       <Grid $minWidth="320px">
-        {filteredGigs.map((gig) => {
+        {filteredGigs.map((gig, index) => {
           const gigInstant = Temporal.Instant.from(gig.date);
           const isOnline = gig.city.toLowerCase() === "web";
 
@@ -275,6 +275,7 @@ const Gigs = () => {
                     src={optimizeCloudinary(gig.image, { width: 760 })}
                     alt={`${gig.name} — Strident live at ${gig.venue}, ${gig.city}`}
                     fill
+                    loading={index < 3 ? "eager" : undefined}
                     sizes="(max-width: 768px) 95vw, 380px"
                     style={{ objectFit: "contain" }}
                   />

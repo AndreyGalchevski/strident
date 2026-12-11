@@ -180,7 +180,7 @@ const Merch = () => {
       </FilterBar>
 
       <Grid $minWidth="290px">
-        {filtered.map((merchandise) => (
+        {filtered.map((merchandise, index) => (
           <MerchCard
             key={`${merchandise.name}-${merchandise.type}`}
             href={merchandise.url}
@@ -193,6 +193,7 @@ const Merch = () => {
                 src={optimizeCloudinary(merchandise.image, { width: 720 })}
                 alt={`Strident ${merchandise.name} — Official ${merchandise.type}`}
                 fill
+                loading={index < 3 ? "eager" : undefined}
                 sizes="(max-width: 768px) 95vw, 360px"
                 style={{ objectFit: "cover" }}
               />

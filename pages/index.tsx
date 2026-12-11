@@ -282,7 +282,8 @@ const Home = () => (
           alt=""
           aria-hidden="true"
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "center 25%" }}
         />

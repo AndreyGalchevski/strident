@@ -111,7 +111,8 @@ const YouTubeFacade = ({ youtubeId, title, priority = false }: Props) => {
             fill
             sizes="(max-width: 768px) 100vw, 560px"
             style={{ objectFit: "cover" }}
-            priority={priority}
+            loading={priority ? "eager" : undefined}
+            fetchPriority={priority ? "high" : undefined}
           />
           <PlayOverlay>
             <PlayBadge aria-hidden="true">
