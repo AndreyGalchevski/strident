@@ -2,15 +2,17 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import styled from "styled-components";
 
-import { formatDate, formatTime } from "../../utils/general";
-import Container from "../../styled/Container";
-import { FilterBar, FilterPill, Grid } from "../../styled/Grid";
-import { Card, CardContent, CardAction } from "../../styled/Card";
-import Header from "../../components/Header";
-import DirectionsIcon from "../../components/icons/Directions";
-import EventIcon from "../../components/icons/Event";
-import gigs from "../../data/gigs";
-import Head from "../../components/Head";
+import { formatDate, formatTime } from "../utils/general";
+import { blurredCloudinary, optimizeCloudinary } from "../utils/cloudinary";
+import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
+import Container from "../styled/Container";
+import { FilterBar, FilterPill, Grid } from "../styled/Grid";
+import { Card, CardContent, CardAction } from "../styled/Card";
+import Header from "../components/Header";
+import DirectionsIcon from "../components/icons/Directions";
+import EventIcon from "../components/icons/Event";
+import gigs from "../data/gigs";
+import Head from "../components/Head";
 
 type GigFilter = "All" | "2024" | "2023" | "2022" | "2020 & Earlier";
 
@@ -57,7 +59,7 @@ const DateRibbon = styled.div`
   margin-bottom: 10px;
 `;
 
-const DateBadge = styled.span`
+const DateBadge = styled.time`
   font-family: ${({ theme }) => theme.fonts.mono};
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -133,6 +135,56 @@ const CountNote = styled.p`
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 
+const gigsJsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Gigs", path: "/gigs" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Strident Live Gigs & Tour Archive",
+    url: `${SITE_URL}/gigs`,
+    itemListElement: gigs.map((gig, index) => {
+      const isOnline = gig.city.toLowerCase() === "web";
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "MusicEvent",
+          name: gig.name,
+          startDate: gig.date,
+          eventStatus: "https://schema.org/EventScheduled",
+          eventAttendanceMode: isOnline
+            ? "https://schema.org/OnlineEventAttendanceMode"
+            : "https://schema.org/OfflineEventAttendanceMode",
+          image: optimizeCloudinary(gig.image, { width: 800 }),
+          url: gig.fbEvent || `${SITE_URL}/gigs`,
+          performer: {
+            "@type": "MusicGroup",
+            "@id": `${SITE_URL}/#band`,
+            name: "Strident",
+          },
+          location: isOnline
+            ? {
+                "@type": "VirtualLocation",
+                url: gig.fbEvent || `${SITE_URL}/gigs`,
+              }
+            : {
+                "@type": "Place",
+                name: gig.venue,
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: gig.address,
+                  addressLocality: gig.city,
+                },
+              },
+        },
+      };
+    }),
+  },
+];
+
 const Gigs = () => {
   const [selectedFilter, setSelectedFilter] = useState<GigFilter>("All");
 
@@ -149,8 +201,9 @@ const Gigs = () => {
     <Container>
       <Head
         path="/gigs"
-        pageTitle="Strident - Gigs"
-        pageDescription="Strident touring schedule"
+        pageTitle="Live Gigs & Tour Dates | Strident — Israeli Thrash Metal"
+        pageDescription="Browse Strident's live shows, tour dates, club gigs, and metal festival appearances across Tel Aviv, Jerusalem, Haifa, and Europe."
+        jsonLd={gigsJsonLd}
       />
       <Header
         eyebrow="Live Assault"
@@ -184,11 +237,16 @@ const Gigs = () => {
           return (
             <GigCard key={`${gig.name}-${gig.date}`}>
               <PosterFrame>
-                <BlurredPosterBg src={gig.image} alt="" aria-hidden="true" />
+                <BlurredPosterBg
+                  src={blurredCloudinary(gig.image)}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                />
                 <PosterImageWrapper>
                   <Image
-                    src={gig.image}
-                    alt={gig.name}
+                    src={optimizeCloudinary(gig.image, { width: 760 })}
+                    alt={`${gig.name} — Strident live at ${gig.venue}, ${gig.city}`}
                     fill
                     sizes="(max-width: 768px) 95vw, 380px"
                     style={{ objectFit: "contain" }}
@@ -198,7 +256,7 @@ const Gigs = () => {
 
               <CardContent>
                 <DateRibbon>
-                  <DateBadge>
+                  <DateBadge dateTime={gig.date}>
                     {formatDate(dateObj)} • {formatTime(dateObj)}
                   </DateBadge>
                   <CityTag>{gig.city}</CityTag>

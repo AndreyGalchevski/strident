@@ -119,7 +119,12 @@ const SideMenu: FunctionComponent<Props> = ({ onClose }) => {
             key={item.path}
             href={item.path}
             onClick={onClose}
-            $active={router.pathname === item.path}
+            $active={
+              item.path === "/"
+                ? router.pathname === "/"
+                : router.pathname === item.path ||
+                  router.pathname.startsWith(`${item.path}/`)
+            }
           >
             <span>{item.text}</span>
           </MobileLink>
@@ -152,7 +157,7 @@ const SideMenu: FunctionComponent<Props> = ({ onClose }) => {
           <BandcampIcon width={18} height={18} />
         </SocialBtn>
         <SocialBtn
-          href="https://www.youtube.com/user/MrThrashmaster"
+          href="https://www.youtube.com/channel/UCMgz7_nUJ-bDnI9HhrHWx2A"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Watch Strident on YouTube"

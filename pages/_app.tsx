@@ -5,7 +5,7 @@ import { Oswald, Barlow, Share_Tech_Mono } from "next/font/google";
 import Navbar from "../layout/Navbar";
 import Footer from "../layout/Footer";
 import theme from "../utils/theme";
-import GlobalStyles from "./global";
+import GlobalStyles from "../styled/GlobalStyles";
 
 const oswald = Oswald({
   subsets: ["latin"],

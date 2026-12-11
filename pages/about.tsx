@@ -1,11 +1,12 @@
 import styled from "styled-components";
 
-import Header from "../../components/Header";
-import Container from "../../styled/Container";
-import ResponsiveText from "../../styled/ResponsiveText";
-import { Card, CardContent } from "../../styled/Card";
-import { ButtonLink, ButtonNextLink } from "../../components/Button/Button";
-import Head from "../../components/Head";
+import Header from "../components/Header";
+import Container from "../styled/Container";
+import ResponsiveText from "../styled/ResponsiveText";
+import { Card, CardContent } from "../styled/Card";
+import { ButtonLink, ButtonNextLink } from "../components/Button/Button";
+import Head from "../components/Head";
+import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
 const DossierWrapper = styled.div`
   max-width: 960px;
@@ -121,12 +122,31 @@ const ActionFooter = styled.div`
   justify-content: center;
 `;
 
+const aboutJsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About Strident — Band Biography & Press Kit",
+    url: `${SITE_URL}/about`,
+    description:
+      "Biography, history, musical influences, and official electronic press kit (EPK) of Israeli thrash metal band Strident.",
+    mainEntity: {
+      "@id": `${SITE_URL}/#band`,
+    },
+  },
+];
+
 const About = () => (
   <Container>
     <Head
       path="/about"
-      pageTitle="Strident - About"
-      pageDescription="A brief history of Strident"
+      pageTitle="About & Press Kit | Strident — Israeli Thrash Metal"
+      pageDescription="Biography of Israeli thrash metal band Strident (est. 2005), from On the Aim and March of Plague to Paranoia of the Tyrant, plus the official press kit."
+      jsonLd={aboutJsonLd}
     />
     <Header
       eyebrow="Band Dossier"
@@ -191,13 +211,11 @@ const About = () => (
 
             <Chapter>
               <ChapterYear>2020 – Present</ChapterYear>
-              <ChapterTitle>
-                Paranoia of the Tyrant
-              </ChapterTitle>
+              <ChapterTitle>Paranoia of the Tyrant</ChapterTitle>
               <ResponsiveText>
                 In 2020, the line-up changed again, this time the original
-                guitarist Michael Shlyapochny became also the frontman while
-                Yaniv Alkalay, Andrey Galchevski, and Artyom Apekishev took over
+                guitarist Michael Shliapochny became also the frontman while
+                Yaniv Alkalay, Andrey Galchevski, and Artem Apekishev took over
                 lead guitar, drums and bass respectively. With this line-up, the
                 band went on 3 European tours (with Necronomicon, Archaic and
                 Jet Jaguar) and released the third album, &ldquo;Paranoia of the

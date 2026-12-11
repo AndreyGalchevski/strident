@@ -52,7 +52,10 @@ const MenuItem: FunctionComponent<MenuItemProps> = ({
   style,
 }) => {
   const router = useRouter();
-  const isActive = router.pathname === path;
+  const isActive =
+    path === "/"
+      ? router.pathname === "/"
+      : router.pathname === path || router.pathname.startsWith(`${path}/`);
 
   return (
     <NavLink href={path} onClick={onClick} style={style} $active={isActive}>

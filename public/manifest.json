@@ -1,0 +1,21 @@
+{
+  "name": "Strident — Israeli Thrash Metal",
+  "short_name": "Strident",
+  "description": "Official website of Strident, an old-school Israeli thrash metal band formed in 2005.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "1400x917",
+      "type": "image/png"
+    }
+  ]
+}

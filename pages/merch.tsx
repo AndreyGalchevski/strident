@@ -2,15 +2,17 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import styled from "styled-components";
 
-import Container from "../../styled/Container";
-import { FilterBar, FilterPill, Grid } from "../../styled/Grid";
-import { Card, CardContent, CardAction } from "../../styled/Card";
-import Header from "../../components/Header";
-import { buttonStyles } from "../../components/Button/Button";
-import ShoppingCartIcon from "../../components/icons/ShoppingCart";
-import EuroIcon from "../../components/icons/Euro";
-import merchandises, { Merchandise } from "../../data/merchandises";
-import Head from "../../components/Head";
+import Container from "../styled/Container";
+import { FilterBar, FilterPill, Grid } from "../styled/Grid";
+import { Card, CardContent, CardAction } from "../styled/Card";
+import Header from "../components/Header";
+import { buttonStyles } from "../components/Button/Button";
+import ShoppingCartIcon from "../components/icons/ShoppingCart";
+import EuroIcon from "../components/icons/Euro";
+import merchandises, { Merchandise } from "../data/merchandises";
+import Head from "../components/Head";
+import { optimizeCloudinary } from "../utils/cloudinary";
+import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
 type MerchFilter = "All" | Merchandise["type"];
 
@@ -104,6 +106,40 @@ const ProductSub = styled.p`
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 
+const merchJsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Merch", path: "/merch" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Strident Official Merchandise",
+    url: `${SITE_URL}/merch`,
+    itemListElement: merchandises.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Product",
+        name: `Strident — ${item.name} (${item.type})`,
+        description: `Official Strident ${item.type}: ${item.name}. Available worldwide via Bandcamp.`,
+        image: optimizeCloudinary(item.image, { width: 800 }),
+        brand: {
+          "@type": "Brand",
+          name: "Strident",
+        },
+        offers: {
+          "@type": "Offer",
+          url: item.url,
+          priceCurrency: "EUR",
+          price: String(item.price),
+          availability: "https://schema.org/InStock",
+        },
+      },
+    })),
+  },
+];
+
 const Merch = () => {
   const [selectedType, setSelectedType] = useState<MerchFilter>("All");
 
@@ -121,8 +157,9 @@ const Merch = () => {
     <Container>
       <Head
         path="/merch"
-        pageTitle="Strident - Official merch"
-        pageDescription="Official Strident merchandise"
+        pageTitle="Official Merch & Store | Strident — Israeli Thrash Metal"
+        pageDescription="Shop official Strident thrash metal merch on Bandcamp: LIVE DIE THRASH and TTFD T-shirts, physical CDs, and digital albums March Of Plague and On The Aim."
+        jsonLd={merchJsonLd}
       />
       <Header
         eyebrow="Bandcamp Store"
@@ -154,8 +191,8 @@ const Merch = () => {
             <ProductStage>
               <TypeBadge>{merchandise.type}</TypeBadge>
               <Image
-                src={merchandise.image}
-                alt={`${merchandise.name} - ${merchandise.type}`}
+                src={optimizeCloudinary(merchandise.image, { width: 720 })}
+                alt={`Strident ${merchandise.name} — Official ${merchandise.type}`}
                 fill
                 sizes="(max-width: 768px) 95vw, 360px"
                 style={{ objectFit: "cover" }}
@@ -170,7 +207,9 @@ const Merch = () => {
                   <span>{merchandise.price}</span>
                 </PriceBadge>
               </ProductHeader>
-              <ProductSub>Official {merchandise.type} • Ships via Bandcamp</ProductSub>
+              <ProductSub>
+                Official {merchandise.type} • Ships via Bandcamp
+              </ProductSub>
             </CardContent>
 
             <CardAction>

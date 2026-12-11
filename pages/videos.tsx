@@ -1,12 +1,14 @@
 import { useMemo, useState } from "react";
 import styled from "styled-components";
 
-import Container from "../../styled/Container";
-import { FilterBar, FilterPill, Grid } from "../../styled/Grid";
-import { Card } from "../../styled/Card";
-import Header from "../../components/Header";
-import Head from "../../components/Head";
-import videos, { Video } from "../../data/videos";
+import Container from "../styled/Container";
+import { FilterBar, FilterPill, Grid } from "../styled/Grid";
+import { Card } from "../styled/Card";
+import Header from "../components/Header";
+import Head from "../components/Head";
+import YouTubeFacade from "../components/YouTubeFacade";
+import videos, { Video } from "../data/videos";
+import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
 type VideoCategory = "All" | "Official & Lyric" | "Live" | "Documentary";
 
@@ -25,22 +27,6 @@ const VideoCard = styled(Card)`
   &:hover {
     transform: translateY(-3px);
   }
-`;
-
-const VideoFrame = styled.div`
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: #070709;
-`;
-
-const StyledIframe = styled.iframe`
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
 `;
 
 const VideoMeta = styled.div`
@@ -82,6 +68,36 @@ const categories: VideoCategory[] = [
   "Documentary",
 ];
 
+const videosJsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Videos", path: "/videos" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Strident Official Music Videos",
+    url: `${SITE_URL}/videos`,
+    itemListElement: videos.map((video, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "VideoObject",
+        name: video.name,
+        description: video.description,
+        thumbnailUrl: [video.thumbnailUrl],
+        embedUrl: video.url,
+        contentUrl: video.watchUrl,
+        publisher: {
+          "@type": "MusicGroup",
+          "@id": `${SITE_URL}/#band`,
+          name: "Strident",
+        },
+      },
+    })),
+  },
+];
+
 const VideoItem = ({
   video,
   featured = false,
@@ -90,15 +106,11 @@ const VideoItem = ({
   featured?: boolean;
 }) => (
   <VideoCard>
-    <VideoFrame>
-      <StyledIframe
-        title={video.name}
-        src={video.url}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        loading={featured ? "eager" : "lazy"}
-      />
-    </VideoFrame>
+    <YouTubeFacade
+      youtubeId={video.youtubeId}
+      title={video.name}
+      priority={featured}
+    />
     <VideoMeta>
       <VideoTitle>{video.name}</VideoTitle>
       <VideoTag>
@@ -126,8 +138,9 @@ const Videos = () => {
     <Container>
       <Head
         path="/videos"
-        pageTitle="Strident - Official Music Videos"
-        pageDescription="Official Strident music videos"
+        pageTitle="Official Music Videos & Live Footage | Strident — Thrash Metal"
+        pageDescription="Watch official music videos, lyric videos, live concert footage, and the European tour documentary from Israeli thrash metal band Strident."
+        jsonLd={videosJsonLd}
       />
       <Header
         eyebrow="Visual Assault"
@@ -156,7 +169,7 @@ const Videos = () => {
 
       <Grid $columns={2}>
         {gridVideos.map((video) => (
-          <VideoItem key={video.name} video={video} />
+          <VideoItem key={video.youtubeId} video={video} />
         ))}
       </Grid>
     </Container>

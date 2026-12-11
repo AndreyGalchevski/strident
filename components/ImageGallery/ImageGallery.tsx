@@ -2,6 +2,7 @@ import { useState, TouchEvent } from "react";
 import Image from "next/image";
 import styled from "styled-components";
 import { HomeImage } from "../../data/homeImages";
+import { blurredCloudinary } from "../../utils/cloudinary";
 
 const GalleryContainer = styled.div`
   display: flex;
@@ -184,7 +185,12 @@ export default function ImageGallery({ images }: Props) {
   return (
     <GalleryContainer>
       <StageFrame onTouchStart={handleDragStart} onTouchEnd={handleDragEnd}>
-        <BlurredBackdrop src={activeImage.src} alt="" aria-hidden="true" />
+        <BlurredBackdrop
+          src={blurredCloudinary(activeImage.src)}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+        />
         <ForegroundWrapper>
           <Image
             src={activeImage.src}
@@ -192,7 +198,6 @@ export default function ImageGallery({ images }: Props) {
             fill
             sizes="(max-width: 768px) 100vw, 1140px"
             style={{ objectFit: "contain" }}
-            priority={currentIndex === 0}
           />
         </ForegroundWrapper>
 

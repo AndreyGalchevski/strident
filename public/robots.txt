@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /_next/static/
+Allow: /
+
+Sitemap: https://strident.band/sitemap.xml

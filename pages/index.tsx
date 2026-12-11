@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import Image from "next/image";
 import Link from "next/link";
 
 import Container from "../styled/Container";
@@ -8,8 +9,12 @@ import ResponsiveText from "../styled/ResponsiveText";
 import { ButtonNextLink } from "../components/Button/Button";
 import Head from "../components/Head";
 import ImageGallery from "../components/ImageGallery";
+import YouTubeFacade from "../components/YouTubeFacade";
 import gigs from "../data/gigs";
 import homeImages from "../data/homeImages";
+
+const HERO_IMAGE_URL =
+  "https://res.cloudinary.com/dqvimfd8b/image/upload/f_auto,q_auto,w_1600,c_limit/v1571406645/strident/prod/home/1.jpg";
 
 const HeroSection = styled.section`
   position: relative;
@@ -31,18 +36,22 @@ const HeroSection = styled.section`
 const HeroBg = styled.div`
   position: absolute;
   inset: 0;
-  background-image: url("https://res.cloudinary.com/dqvimfd8b/image/upload/f_auto/v1571406645/strident/prod/home/1.jpg");
-  background-size: cover;
-  background-position: center 25%;
-  filter: grayscale(35%) contrast(1.12) brightness(0.4);
-  transform: scale(1.03);
+
+  img {
+    filter: grayscale(35%) contrast(1.12) brightness(0.4);
+    transform: scale(1.03);
+  }
 `;
 
 const HeroOverlay = styled.div`
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 40%, rgba(217, 22, 22, 0.22) 0%, transparent 55%),
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(217, 22, 22, 0.22) 0%,
+      transparent 55%
+    ),
     linear-gradient(
       180deg,
       rgba(9, 9, 11, 0.72) 0%,
@@ -96,7 +105,7 @@ const HeroTagline = styled.h1`
 
 const HeroLead = styled.p`
   margin: 0 0 28px;
-  max-width: 620px;
+  max-width: 640px;
   font-size: 17px;
   line-height: 1.65;
   color: #d6d2cb;
@@ -133,20 +142,6 @@ const ViewAllLink = styled(Link)`
   &:hover {
     color: ${({ theme }) => theme.colors.white};
   }
-`;
-
-const MediaFrame = styled.div`
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: #070709;
-`;
-
-const StyledIframe = styled.iframe`
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
 `;
 
 const SpotifyFrame = styled.iframe`
@@ -187,7 +182,7 @@ const GigRow = styled.div`
   }
 `;
 
-const DateBox = styled.div`
+const DateBox = styled.time`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -222,14 +217,14 @@ const DateYear = styled.span`
   color: ${({ theme }) => theme.colors.textMuted};
 `;
 
-const GigName = styled.div`
+const CardHeading = styled.h3`
   font-family: ${({ theme }) => theme.fonts.display};
   font-size: 17px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: ${({ theme }) => theme.colors.white};
-  margin-bottom: 3px;
+  margin: 0 0 3px;
 `;
 
 const GigMeta = styled.div`
@@ -270,21 +265,38 @@ function getDateParts(iso: string) {
 const Home = () => (
   <>
     <Head
-      path=""
-      pageTitle="Strident - Official Website"
-      pageDescription="Strident - Israeli Thrash Metal"
+      path="/"
+      pageTitle="Strident | Official Website — Israeli Thrash Metal Band"
+      pageDescription="Official website of Strident, an Israeli thrash metal band formed in 2005. Stream albums, read song lyrics, watch videos, see live gigs, and shop merch."
+      preloadImage={HERO_IMAGE_URL}
     />
 
     <HeroSection>
-      <HeroBg />
+      <HeroBg>
+        <Image
+          src={HERO_IMAGE_URL}
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          sizes="100vw"
+          style={{ objectFit: "cover", objectPosition: "center 25%" }}
+        />
+      </HeroBg>
       <HeroOverlay />
       <HeroContent>
-        <HeroEyebrow>Israeli Thrash Metal • Est. 2005</HeroEyebrow>
-        <HeroLogo src="/logo.png" alt="Strident" />
-        <HeroTagline>Old-School Riffs. Relentless Thrash.</HeroTagline>
+        <HeroEyebrow>Est. 2005 • Israel</HeroEyebrow>
+        <HeroLogo
+          src="/logo.png"
+          alt="Strident Logo"
+          width={1400}
+          height={917}
+        />
+        <HeroTagline>Strident — Israeli Thrash Metal</HeroTagline>
         <HeroLead>
-          Armed with razor-sharp riffs and raw 80s speed metal energy, Strident
-          has been tearing up stages across Israel and Europe since 2005.
+          Old-school riffs and relentless thrash. Armed with raw 80s speed metal
+          energy, Strident has been tearing up stages across Israel and Europe
+          since 2005.
         </HeroLead>
         <HeroActions>
           <ButtonNextLink href="/albums" $isPrimary>
@@ -309,22 +321,18 @@ const Home = () => (
 
         <Grid $columns={2}>
           <Card>
-            <MediaFrame>
-              <StyledIframe
-                title="Strident - Tour Documentary"
-                src="https://www.youtube.com/embed/-idT0mTnQTg"
-                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
-            </MediaFrame>
+            <YouTubeFacade
+              youtubeId="-idT0mTnQTg"
+              title="Strident - Tour Documentary"
+            />
             <CardContent style={{ padding: "18px 22px" }}>
               <CardLabel>Featured Film</CardLabel>
-              <GigName style={{ marginTop: 6, marginBottom: 4 }}>
+              <CardHeading style={{ marginTop: 6, marginBottom: 4 }}>
                 Strident — Tour Documentary
-              </GigName>
+              </CardHeading>
               <GigMeta>
-                Behind the scenes on the road across European clubs and festivals.
+                Behind the scenes on the road across European clubs and
+                festivals.
               </GigMeta>
             </CardContent>
             <CardAction>
@@ -362,13 +370,13 @@ const Home = () => (
                   const parts = getDateParts(gig.date);
                   return (
                     <GigRow key={`${gig.name}-${gig.date}`}>
-                      <DateBox>
+                      <DateBox dateTime={gig.date}>
                         <DateMonth>{parts.month}</DateMonth>
                         <DateDay>{parts.day}</DateDay>
                         <DateYear>{parts.year}</DateYear>
                       </DateBox>
                       <div>
-                        <GigName>{gig.name}</GigName>
+                        <CardHeading>{gig.name}</CardHeading>
                         <GigMeta>
                           {gig.venue} • {gig.city}
                         </GigMeta>
@@ -387,25 +395,32 @@ const Home = () => (
           <Card>
             <CardContent>
               <CardLabel>About the Band</CardLabel>
-              <GigName style={{ fontSize: 22, marginTop: 8, marginBottom: 14 }}>
+              <CardHeading
+                style={{ fontSize: 22, marginTop: 8, marginBottom: 14 }}
+              >
                 Israeli Thrash Metal Machine
-              </GigName>
+              </CardHeading>
               <ResponsiveText>
                 Since its inception in 2005, Strident has delivered three
                 full-length studio albums and relentless live shows — sharing
                 stages with Overkill, Nervosa, Necronomicon, and more.
               </ResponsiveText>
               <ResponsiveText>
-                From the 2010 debut <em>On the Aim</em> to <em>March of Plague</em>{" "}
-                and <em>Paranoia of the Tyrant</em>, Strident blends Teutonic bite
-                with Bay Area speed.
+                From the 2010 debut <em>On the Aim</em> to{" "}
+                <em>March of Plague</em> and <em>Paranoia of the Tyrant</em>,
+                Strident blends Teutonic bite with Bay Area speed.
               </ResponsiveText>
               <InfluenceChips>
-                {["Sodom", "Destruction", "Slayer", "Megadeth", "Exodus", "Motörhead"].map(
-                  (band) => (
-                    <Chip key={band}>{band}</Chip>
-                  )
-                )}
+                {[
+                  "Sodom",
+                  "Destruction",
+                  "Slayer",
+                  "Megadeth",
+                  "Exodus",
+                  "Motörhead",
+                ].map((band) => (
+                  <Chip key={band}>{band}</Chip>
+                ))}
               </InfluenceChips>
             </CardContent>
             <CardAction>

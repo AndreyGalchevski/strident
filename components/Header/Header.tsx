@@ -79,13 +79,19 @@ const Header: FunctionComponent<Props> = ({ title, eyebrow, subtitle }) => (
     {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
     <TitleRow>
       <Emblem
-        src="https://res.cloudinary.com/dqvimfd8b/image/upload/v1570908405/strident/static/20191012_210223__01.png"
+        src="https://res.cloudinary.com/dqvimfd8b/image/upload/f_auto,q_auto,h_72/v1570908405/strident/static/20191012_210223__01.png"
         alt=""
+        aria-hidden="true"
+        width={34}
+        height={34}
       />
       <span>{title}</span>
       <Emblem
-        src="https://res.cloudinary.com/dqvimfd8b/image/upload/v1570903384/strident/static/20191012_210223.png"
+        src="https://res.cloudinary.com/dqvimfd8b/image/upload/f_auto,q_auto,h_72/v1570903384/strident/static/20191012_210223.png"
         alt=""
+        aria-hidden="true"
+        width={34}
+        height={34}
       />
     </TitleRow>
     {subtitle && <Subtitle>{subtitle}</Subtitle>}

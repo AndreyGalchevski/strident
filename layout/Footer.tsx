@@ -157,7 +157,7 @@ const Footer = () => (
     <FooterInner>
       <TopRow>
         <BrandBlock>
-          <BrandLogo src="/logo.png" alt="Strident" />
+          <BrandLogo src="/logo.png" alt="Strident" width={1400} height={917} />
           <Tagline>Israeli Thrash Metal • Est. 2005</Tagline>
         </BrandBlock>
 
@@ -197,7 +197,7 @@ const Footer = () => (
             <BandcampIcon width={18} height={18} />
           </SocialMediaLink>
           <SocialMediaLink
-            href="https://www.youtube.com/user/MrThrashmaster"
+            href="https://www.youtube.com/channel/UCMgz7_nUJ-bDnI9HhrHWx2A"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Watch Strident on YouTube"

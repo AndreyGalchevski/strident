@@ -22,7 +22,12 @@ const LogoImage = styled.img`
 
 const Logo = () => (
   <LogoLink href="/" aria-label="Strident Home">
-    <LogoImage src="/logo.png" alt="Strident" />
+    <LogoImage
+      src="/logo.png"
+      alt="Strident"
+      width={1400}
+      height={917}
+    />
   </LogoLink>
 );
 

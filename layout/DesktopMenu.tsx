@@ -4,7 +4,7 @@ import styled from "styled-components";
 import Logo from "./Logo";
 import MenuItem from "./MenuItem";
 
-const Wrapper = styled.div`
+const Wrapper = styled.nav`
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
@@ -37,7 +37,7 @@ const RightLinks = styled.div`
 `;
 
 const DesktopMenu: FunctionComponent = () => (
-  <Wrapper>
+  <Wrapper aria-label="Main navigation">
     <LeftLinks>
       <MenuItem path="/" text="Home" />
       <MenuItem path="/members" text="Members" />

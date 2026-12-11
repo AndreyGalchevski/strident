@@ -1,11 +1,12 @@
 import Image from "next/image";
 import styled from "styled-components";
 
-import Container from "../../styled/Container";
-import { Card } from "../../styled/Card";
-import Header from "../../components/Header";
-import Head from "../../components/Head";
-import members from "../../data/members";
+import Container from "../styled/Container";
+import { Card } from "../styled/Card";
+import Header from "../components/Header";
+import Head from "../components/Head";
+import members from "../data/members";
+import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
 const MembersGrid = styled.div`
   display: grid;
@@ -63,13 +64,19 @@ const MemberInfo = styled.div`
 `;
 
 const MemberName = styled.h2`
-  margin: 0 0 6px;
+  margin: 0 0 2px;
   font-family: ${({ theme }) => theme.fonts.display};
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: ${({ theme }) => theme.colors.white};
+`;
+
+const MemberFullName = styled.p`
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: ${({ theme }) => theme.colors.textMuted};
 `;
 
 const MemberRole = styled.p`
@@ -81,12 +88,44 @@ const MemberRole = styled.p`
   color: ${({ theme }) => theme.colors.red};
 `;
 
+const membersJsonLd = [
+  buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Members", path: "/members" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Strident Band Members",
+    url: `${SITE_URL}/members`,
+    itemListElement: members.map((member, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Person",
+        name: member.fullName,
+        ...(member.name !== member.fullName.split(" ")[0]
+          ? { alternateName: member.name }
+          : {}),
+        jobTitle: member.instrument,
+        image: member.image,
+        memberOf: {
+          "@type": "MusicGroup",
+          "@id": `${SITE_URL}/#band`,
+          name: "Strident",
+        },
+      },
+    })),
+  },
+];
+
 const Members = () => (
   <Container>
     <Head
       path="/members"
-      pageTitle="Strident - Band Members"
-      pageDescription="Strident band members"
+      pageTitle="Band Members & Lineup | Strident — Israeli Thrash Metal"
+      pageDescription="Meet the current four-piece lineup of Israeli thrash metal band Strident: Michael Shliapochny (Metalych), Yaniv Alkalay, Artem Apekishev, and Andrey Galchevski."
+      jsonLd={membersJsonLd}
     />
     <Header
       eyebrow="Current Lineup"
@@ -95,11 +134,11 @@ const Members = () => (
     />
     <MembersGrid>
       {members.map((member) => (
-        <MemberCard key={member.name}>
+        <MemberCard key={member.fullName}>
           <PortraitFrame>
             <Image
               src={member.image}
-              alt={`${member.name} - ${member.instrument}`}
+              alt={`${member.fullName} (${member.name}) — ${member.instrument} in Strident`}
               fill
               sizes="(max-width: 540px) 92vw, (max-width: 1024px) 46vw, 270px"
               style={{ objectFit: "cover", objectPosition: "center top" }}
@@ -108,6 +147,7 @@ const Members = () => (
           </PortraitFrame>
           <MemberInfo>
             <MemberName>{member.name}</MemberName>
+            <MemberFullName>{member.fullName}</MemberFullName>
             <MemberRole>{member.instrument}</MemberRole>
           </MemberInfo>
         </MemberCard>

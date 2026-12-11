@@ -1,53 +1,82 @@
 export interface Video {
   name: string;
+  youtubeId: string;
   url: string;
+  watchUrl: string;
+  thumbnailUrl: string;
+  description: string;
 }
 
-const videos: Array<Video> = [
-  {
-    name: 'STRIDENT - Tour Documentary',
-    url: 'https://www.youtube.com/embed/-idT0mTnQTg',
-  },
-  {
-    name: 'STRIDENT - Poserist (Official Lyric Video)',
-    url: 'https://www.youtube.com/embed/IrBwc0HURh8',
-  },
-  {
-    name: 'STRIDENT - War (Live At Woko Klub)',
-    url: 'https://www.youtube.com/embed/FKdu9rHsrY0',
-  },
-  {
-    name: 'STRIDENT - No Faith No War (Official video)',
-    url: 'https://www.youtube.com/embed/UkvlRmq62io',
-  },
-  {
-    name: 'Be Metal',
-    url: 'https://www.youtube.com/embed/o0-f8eKQsV8',
-  },
-  {
-    name: 'Nuclear Winter',
-    url: 'https://www.youtube.com/embed/3MpjGJpmG-Y',
-  },
-  {
-    name: 'Final Warhead Blast (Official Lyrics Video)',
-    url: 'https://www.youtube.com/embed/QVKsHgdcT2M',
-  },
-  {
-    name: 'March Of Plague (Official Release)',
-    url: 'https://www.youtube.com/embed/kRaTaPfQi8U',
-  },
-  {
-    name: 'Psycho Provocator',
-    url: 'https://www.youtube.com/embed/599OBkitOYk',
-  },
-  {
-    name: 'Strident - Sick Irony',
-    url: 'https://www.youtube.com/embed/S9JsQS9IkFw',
-  },
-  {
-    name: 'Strident - Hard-Bitten',
-    url: 'https://www.youtube.com/embed/hcS-I-ECtNw',
-  },
-];
+const rawVideos: Array<{ name: string; youtubeId: string; description: string }> =
+  [
+    {
+      name: "STRIDENT - Tour Documentary",
+      youtubeId: "-idT0mTnQTg",
+      description:
+        "Official Strident tour documentary capturing the Israeli thrash metal band behind the scenes across European clubs and festivals.",
+    },
+    {
+      name: "STRIDENT - Poserist (Official Lyric Video)",
+      youtubeId: "IrBwc0HURh8",
+      description:
+        "Official lyric video for 'Poserist' by Israeli thrash metal band Strident.",
+    },
+    {
+      name: "STRIDENT - War (Live At Woko Klub)",
+      youtubeId: "FKdu9rHsrY0",
+      description:
+        "Live performance of 'War' by Strident recorded at Woko Klub.",
+    },
+    {
+      name: "STRIDENT - No Faith No War (Official video)",
+      youtubeId: "UkvlRmq62io",
+      description:
+        "Official music video for 'No Faith No War' by Israeli thrash metal band Strident.",
+    },
+    {
+      name: "Be Metal",
+      youtubeId: "o0-f8eKQsV8",
+      description: "Official video for 'Be Metal' by Strident.",
+    },
+    {
+      name: "Nuclear Winter",
+      youtubeId: "3MpjGJpmG-Y",
+      description: "Official video for 'Nuclear Winter' by Strident.",
+    },
+    {
+      name: "Final Warhead Blast (Official Lyrics Video)",
+      youtubeId: "QVKsHgdcT2M",
+      description:
+        "Official lyric video for 'Final Warhead Blast' by Israeli thrash metal band Strident.",
+    },
+    {
+      name: "March Of Plague (Official Release)",
+      youtubeId: "kRaTaPfQi8U",
+      description:
+        "Official release stream of 'March Of Plague' by Strident.",
+    },
+    {
+      name: "Psycho Provocator",
+      youtubeId: "599OBkitOYk",
+      description: "Official video for 'Psycho Provocator' by Strident.",
+    },
+    {
+      name: "Strident - Sick Irony",
+      youtubeId: "S9JsQS9IkFw",
+      description: "Official video for 'Sick Irony' by Strident.",
+    },
+    {
+      name: "Strident - Hard-Bitten",
+      youtubeId: "hcS-I-ECtNw",
+      description: "Official video for 'Hard-Bitten' by Strident.",
+    },
+  ];
+
+const videos: Array<Video> = rawVideos.map((v) => ({
+  ...v,
+  url: `https://www.youtube.com/embed/${v.youtubeId}`,
+  watchUrl: `https://www.youtube.com/watch?v=${v.youtubeId}`,
+  thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
+}));
 
 export default videos;
