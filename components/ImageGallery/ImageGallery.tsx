@@ -6,160 +6,240 @@ import { HomeImage } from "../../data/homeImages";
 const GalleryContainer = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: center;
+  width: 100%;
+  background-color: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 6px;
   overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
 `;
 
-const MainImageContainer = styled.div`
+const StageFrame = styled.div`
   position: relative;
   width: 100%;
-  height: auto;
-  max-height: 90vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  aspect-ratio: 16 / 10;
+  max-height: 68vh;
+  background-color: #070709;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 
-const ImageWrapper = styled.div`
+const BlurredBackdrop = styled.img`
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(26px) brightness(0.3);
+  transform: scale(1.12);
+  pointer-events: none;
+`;
+
+const ForegroundWrapper = styled.div`
   position: relative;
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 `;
 
-const DesktopArrows = styled.div`
-  display: none;
+const CaptionOverlay = styled.div`
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 28px 20px 14px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(9, 9, 11, 0.88) 70%,
+    rgba(9, 9, 11, 0.96) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+`;
+
+const CaptionText = styled.span`
+  font-family: ${({ theme }) => theme.fonts.display};
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.white};
+`;
+
+const CounterBadge = styled.span`
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: ${({ theme }) => theme.colors.red};
+  background-color: rgba(9, 9, 11, 0.75);
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  padding: 4px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+`;
+
+const ArrowButton = styled.button<{ $side: "left" | "right" }>`
   position: absolute;
   top: 50%;
-  width: 100%;
+  ${({ $side }) => ($side === "left" ? "left: 12px;" : "right: 12px;")}
   transform: translateY(-50%);
-  justify-content: space-between;
-  pointer-events: none;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 9, 11, 0.75);
+  color: ${({ theme }) => theme.colors.white};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 
-  @media (min-width: 768px) {
-    display: flex;
+  &:hover {
+    background-color: ${({ theme }) => theme.colors.red};
+    border-color: ${({ theme }) => theme.colors.red};
   }
 `;
 
-const ArrowButton = styled.button`
-  pointer-events: all;
-  background: rgba(0, 0, 0, 0.5);
-  color: white;
-  border: none;
-  padding: 10px;
-  cursor: pointer;
-`;
-
-const ThumbnailContainer = styled.div`
+const ThumbnailStrip = styled.div`
   display: flex;
   gap: 10px;
-  margin-top: 10px;
-  overflow-x: scroll;
+  padding: 12px 14px;
+  background-color: #0b0b0e;
+  border-top: 1px solid ${({ theme }) => theme.colors.border};
+  overflow-x: auto;
   overflow-y: hidden;
-  padding: 10px;
   scrollbar-width: thin;
-  scrollbar-color: #0070f3 transparent;
-
-  &::-webkit-scrollbar {
-    height: 8px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background-color: #0070f3;
-    border-radius: 4px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
+  scrollbar-color: ${({ theme }) => `${theme.colors.red} transparent`};
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
 `;
 
-const ThumbnailWrapper = styled.div`
-  cursor: pointer;
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
+const ThumbnailButton = styled.button<{ $active: boolean }>`
+  position: relative;
   flex: 0 0 auto;
+  width: 68px;
+  height: 52px;
+  padding: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #09090b;
+  border: 2px solid
+    ${({ theme, $active }) =>
+      $active ? theme.colors.red : theme.colors.border};
+  opacity: ${({ $active }) => ($active ? 1 : 0.6)};
+  transition: border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 
-  &.active {
-    border-color: #0070f3;
+  &:hover {
+    opacity: 1;
+    border-color: ${({ theme, $active }) =>
+      $active ? theme.colors.red : theme.colors.grey};
   }
 `;
 
-const ThumbnailImage = styled(Image)`
-  border-radius: 4px;
-`;
-
 interface Props {
-    images: HomeImage[]
+  images: HomeImage[];
 }
 
 export default function ImageGallery({ images }: Props) {
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [startX, setStartX] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [startX, setStartX] = useState(0);
 
-    const handlePrev = () => {
-        setCurrentIndex((prevIndex) => (prevIndex === 0 ? images.length - 1 : prevIndex - 1));
-    };
+  if (!images.length) return null;
 
-    const handleNext = () => {
-        setCurrentIndex((prevIndex) => (prevIndex === images.length - 1 ? 0 : prevIndex + 1));
-    };
+  const activeImage = images[currentIndex];
 
-    const handleDragStart = (e: TouchEvent<HTMLDivElement>) => {
-        setStartX(e.touches[0].clientX);
-    };
-
-    const handleDragEnd = (e: TouchEvent<HTMLDivElement>) => {
-        const endX = e.changedTouches[0].clientX;
-        if (startX - endX > 50) handleNext();
-        if (endX - startX > 50) handlePrev();
-    };
-
-    const handleThumbnailClick = (index: number) => {
-        setCurrentIndex(index);
-    };
-
-    return (
-        <GalleryContainer>
-            <MainImageContainer>
-                <ImageWrapper
-                    onTouchStart={handleDragStart}
-                    onTouchEnd={handleDragEnd}
-                >
-                    <Image
-                        src={images[currentIndex].src}
-                        alt={images[currentIndex].alt}
-                        layout="intrinsic"
-                        objectFit="contain"
-                        width={800}
-                        height={400}
-                    />
-                </ImageWrapper>
-                <DesktopArrows>
-                    <ArrowButton onClick={handlePrev}>◀</ArrowButton>
-                    <ArrowButton onClick={handleNext}>▶</ArrowButton>
-                </DesktopArrows>
-            </MainImageContainer>
-            <ThumbnailContainer>
-                {images.map((image, index) => (
-                    <ThumbnailWrapper
-                        key={image.src}
-                        className={index === currentIndex ? "active" : ""}
-                        onClick={() => handleThumbnailClick(index)}
-                    >
-                        <ThumbnailImage
-                            src={image.thumbnail}
-                            alt={image.alt}
-                            width={60}
-                            height={60}
-                        />
-                    </ThumbnailWrapper>
-                ))}
-            </ThumbnailContainer>
-        </GalleryContainer>
+  const handlePrev = () => {
+    setCurrentIndex((prevIndex) =>
+      prevIndex === 0 ? images.length - 1 : prevIndex - 1
     );
-};
+  };
 
+  const handleNext = () => {
+    setCurrentIndex((prevIndex) =>
+      prevIndex === images.length - 1 ? 0 : prevIndex + 1
+    );
+  };
+
+  const handleDragStart = (e: TouchEvent<HTMLDivElement>) => {
+    setStartX(e.touches[0].clientX);
+  };
+
+  const handleDragEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) handleNext();
+    if (endX - startX > 50) handlePrev();
+  };
+
+  const paddedIndex = String(currentIndex + 1).padStart(2, "0");
+  const paddedTotal = String(images.length).padStart(2, "0");
+
+  return (
+    <GalleryContainer>
+      <StageFrame onTouchStart={handleDragStart} onTouchEnd={handleDragEnd}>
+        <BlurredBackdrop src={activeImage.src} alt="" aria-hidden="true" />
+        <ForegroundWrapper>
+          <Image
+            src={activeImage.src}
+            alt={activeImage.alt}
+            fill
+            sizes="(max-width: 768px) 100vw, 1140px"
+            style={{ objectFit: "contain" }}
+            priority={currentIndex === 0}
+          />
+        </ForegroundWrapper>
+
+        <ArrowButton
+          type="button"
+          $side="left"
+          onClick={handlePrev}
+          aria-label="Previous photo"
+        >
+          ‹
+        </ArrowButton>
+        <ArrowButton
+          type="button"
+          $side="right"
+          onClick={handleNext}
+          aria-label="Next photo"
+        >
+          ›
+        </ArrowButton>
+
+        <CaptionOverlay>
+          <CaptionText>{activeImage.alt}</CaptionText>
+          <CounterBadge>
+            {paddedIndex} / {paddedTotal}
+          </CounterBadge>
+        </CaptionOverlay>
+      </StageFrame>
+
+      <ThumbnailStrip>
+        {images.map((image, index) => (
+          <ThumbnailButton
+            key={image.src}
+            type="button"
+            $active={index === currentIndex}
+            onClick={() => setCurrentIndex(index)}
+            aria-label={`View photo ${index + 1}: ${image.alt}`}
+          >
+            <Image
+              src={image.thumbnail}
+              alt={image.alt}
+              fill
+              sizes="68px"
+              style={{ objectFit: "cover" }}
+            />
+          </ThumbnailButton>
+        ))}
+      </ThumbnailStrip>
+    </GalleryContainer>
+  );
+}

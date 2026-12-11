@@ -1,13 +1,42 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import React, { FunctionComponent, CSSProperties } from "react";
+import styled from "styled-components";
 
-import theme from "../utils/theme";
+const NavLink = styled(Link)<{ $active: boolean }>`
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: ${({ theme }) => theme.fonts.display};
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: ${({ theme, $active }) => ($active ? theme.colors.white : theme.colors.textMuted)};
+  padding: 6px 4px;
+  transition: color 0.2s ease;
 
-const baseLinkStyle = {
-  color: theme.colors.white,
-  margin: "auto",
-};
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background-color: ${({ theme }) => theme.colors.red};
+    transform: scaleX(${({ $active }) => ($active ? 1 : 0)});
+    transform-origin: center;
+    transition: transform 0.22s ease;
+  }
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.white};
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+`;
 
 interface MenuItemProps {
   path: string;
@@ -20,25 +49,15 @@ const MenuItem: FunctionComponent<MenuItemProps> = ({
   path,
   text,
   onClick,
-  style = {},
+  style,
 }) => {
   const router = useRouter();
+  const isActive = router.pathname === path;
+
   return (
-    <Link href={path} legacyBehavior>
-      <a
-        onClick={onClick}
-        style={{
-          ...baseLinkStyle,
-          ...style,
-          ...(router.pathname === path && {
-            fontSize: 16,
-            color: theme.colors.red,
-          }),
-        }}
-      >
-        {text}
-      </a>
-    </Link>
+    <NavLink href={path} onClick={onClick} style={style} $active={isActive}>
+      {text}
+    </NavLink>
   );
 };
 

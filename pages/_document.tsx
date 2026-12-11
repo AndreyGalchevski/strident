@@ -103,10 +103,7 @@ class MyDocument extends Document {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           />
-          <link
-            href="https://fonts.googleapis.com/css?family=Special+Elite&display=swap"
-            rel="stylesheet"
-          />
+          <meta name="theme-color" content="#09090b" />
         </Head>
         <body>
           <Main />
