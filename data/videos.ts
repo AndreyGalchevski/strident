@@ -13,6 +13,18 @@ const rawVideos: Array<{
   description: string;
 }> = [
   {
+    name: "Strident - Raise up the Bass",
+    youtubeId: "gxCwEjbU3Bw",
+    description:
+      "Official music video for 'Raise up the Bass' by Israeli thrash metal band Strident.",
+  },
+  {
+    name: "SUMMER THRASH METAL BASH",
+    youtubeId: "3-PSS-VVMlk",
+    description:
+      "Summer Thrash Metal Bash video by Israeli thrash metal band Strident.",
+  },
+  {
     name: "STRIDENT - Tour Documentary",
     youtubeId: "-idT0mTnQTg",
     description:

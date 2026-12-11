@@ -7,6 +7,7 @@ import ImageGallery from "../components/ImageGallery";
 import YouTubeFacade from "../components/YouTubeFacade";
 import gigs from "../data/gigs";
 import homeImages from "../data/homeImages";
+import videos from "../data/videos";
 import { Card, CardAction, CardContent } from "../styled/Card";
 import Container from "../styled/Container";
 import { Grid, SectionHeader, SectionTitle } from "../styled/Grid";
@@ -251,6 +252,7 @@ const Chip = styled.span`
 `;
 
 const latestGigs = gigs.slice(0, 3);
+const featuredVideo = videos[0];
 
 function getDateParts(iso: string) {
   const d = new Date(iso);
@@ -321,18 +323,15 @@ const Home = () => (
         <Grid $columns={2}>
           <Card>
             <YouTubeFacade
-              youtubeId="-idT0mTnQTg"
-              title="Strident - Tour Documentary"
+              youtubeId={featuredVideo.youtubeId}
+              title={featuredVideo.name}
             />
             <CardContent style={{ padding: "18px 22px" }}>
-              <CardLabel>Featured Film</CardLabel>
+              <CardLabel>Featured Video</CardLabel>
               <CardHeading style={{ marginTop: 6, marginBottom: 4 }}>
-                Strident — Tour Documentary
+                {featuredVideo.name}
               </CardHeading>
-              <GigMeta>
-                Behind the scenes on the road across European clubs and
-                festivals.
-              </GigMeta>
+              <GigMeta>{featuredVideo.description}</GigMeta>
             </CardContent>
             <CardAction>
               <CardLabel>YouTube</CardLabel>
