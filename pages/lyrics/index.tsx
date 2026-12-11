@@ -1,14 +1,13 @@
-import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useMemo, useState } from "react";
 import styled from "styled-components";
-
-import Container from "../../styled/Container";
-import { Card, CardContent, CardAction } from "../../styled/Card";
-import { Grid } from "../../styled/Grid";
-import Header from "../../components/Header";
 import Button from "../../components/Button";
 import Head from "../../components/Head";
+import Header from "../../components/Header";
 import lyrics from "../../data/lyrics";
+import { Card, CardAction, CardContent } from "../../styled/Card";
+import Container from "../../styled/Container";
+import { Grid } from "../../styled/Grid";
 import { buildBreadcrumbJsonLd, SITE_URL } from "../../utils/seo";
 
 const ControlsBar = styled.div`
@@ -257,7 +256,7 @@ const Lyrics = () => {
     return lyrics.filter(
       (item) =>
         item.name.toLowerCase().includes(q) ||
-        item.text.toLowerCase().includes(q)
+        item.text.toLowerCase().includes(q),
     );
   }, [query]);
 
@@ -356,9 +355,7 @@ const Lyrics = () => {
                     handleCopy(featuredSong.name, featuredSong.text)
                   }
                 >
-                  {copiedName === featuredSong.name
-                    ? "Copied!"
-                    : "Copy Lyrics"}
+                  {copiedName === featuredSong.name ? "Copied!" : "Copy Lyrics"}
                 </Button>
               </HeaderActions>
             </SheetHeader>

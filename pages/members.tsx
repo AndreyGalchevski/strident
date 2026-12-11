@@ -1,11 +1,10 @@
 import Image from "next/image";
 import styled from "styled-components";
-
-import Container from "../styled/Container";
-import { Card } from "../styled/Card";
-import Header from "../components/Header";
 import Head from "../components/Head";
+import Header from "../components/Header";
 import members from "../data/members";
+import { Card } from "../styled/Card";
+import Container from "../styled/Container";
 import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
 const MembersGrid = styled.div`

@@ -1,12 +1,12 @@
 import Document, {
-  DocumentContext,
-  Html,
+  type DocumentContext,
   Head,
+  Html,
   Main,
   NextScript,
 } from "next/document";
+import type { JSX } from "react";
 import { ServerStyleSheet } from "styled-components";
-import { JSX } from "react";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "../utils/seo";
 
 const structuredData = {
@@ -157,6 +157,7 @@ class MyDocument extends Document {
         <Head>
           <script
             type="application/ld+json"
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD structured data
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           />
           <meta name="theme-color" content="#09090b" />

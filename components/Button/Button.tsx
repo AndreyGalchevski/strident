@@ -1,9 +1,9 @@
 import Link from "next/link";
-import {
-  PropsWithChildren,
-  FunctionComponent,
+import type {
   ButtonHTMLAttributes,
+  FunctionComponent,
   JSX,
+  PropsWithChildren,
 } from "react";
 import styled, { css, keyframes } from "styled-components";
 
@@ -60,11 +60,17 @@ export const buttonStyles = css<{ $isPrimary?: boolean; $fullWidth?: boolean }>`
   }
 `;
 
-const StyledButton = styled.button<{ $isPrimary: boolean; $fullWidth: boolean }>`
+const StyledButton = styled.button<{
+  $isPrimary: boolean;
+  $fullWidth: boolean;
+}>`
   ${buttonStyles}
 `;
 
-export const ButtonLink = styled.a<{ $isPrimary?: boolean; $fullWidth?: boolean }>`
+export const ButtonLink = styled.a<{
+  $isPrimary?: boolean;
+  $fullWidth?: boolean;
+}>`
   ${buttonStyles}
 `;
 

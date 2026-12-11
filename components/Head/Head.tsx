@@ -48,7 +48,12 @@ const Head = ({
       <link rel="apple-touch-icon" href="/logo.png" />
       <link rel="manifest" href="/manifest.json" />
       {preloadImage && (
-        <link rel="preload" as="image" href={preloadImage} fetchPriority="high" />
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage}
+          fetchPriority="high"
+        />
       )}
 
       <meta property="og:url" content={canonicalUrl} />
@@ -68,13 +73,17 @@ const Head = ({
       <meta name="twitter:image" content={ogImage} />
       <meta name="twitter:image:alt" content={ogImageAlt} />
 
-      {schemas.map((schema, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
-      ))}
+      {schemas.map((schema) => {
+        const serialized = JSON.stringify(schema);
+        return (
+          <script
+            key={serialized}
+            type="application/ld+json"
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD structured data
+            dangerouslySetInnerHTML={{ __html: serialized }}
+          />
+        );
+      })}
     </NextHead>
   );
 };

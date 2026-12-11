@@ -1,13 +1,12 @@
 import { useMemo, useState } from "react";
 import styled from "styled-components";
-
+import Head from "../components/Head";
+import Header from "../components/Header";
+import YouTubeFacade from "../components/YouTubeFacade";
+import videos, { type Video } from "../data/videos";
+import { Card } from "../styled/Card";
 import Container from "../styled/Container";
 import { FilterBar, FilterPill, Grid } from "../styled/Grid";
-import { Card } from "../styled/Card";
-import Header from "../components/Header";
-import Head from "../components/Head";
-import YouTubeFacade from "../components/YouTubeFacade";
-import videos, { Video } from "../data/videos";
 import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
 type VideoCategory = "All" | "Official & Lyric" | "Live" | "Documentary";
@@ -127,7 +126,7 @@ const Videos = () => {
   const filtered = useMemo(() => {
     if (selectedCategory === "All") return videos;
     return videos.filter(
-      (video) => getVideoCategory(video.name) === selectedCategory
+      (video) => getVideoCategory(video.name) === selectedCategory,
     );
   }, [selectedCategory]);
 

@@ -1,9 +1,8 @@
 import styled from "styled-components";
-
-import Container from "../styled/Container";
-import { Card, CardContent } from "../styled/Card";
 import { ButtonNextLink } from "../components/Button/Button";
 import Head from "../components/Head";
+import { Card, CardContent } from "../styled/Card";
+import Container from "../styled/Container";
 
 const Wrapper = styled.div`
   max-width: 680px;

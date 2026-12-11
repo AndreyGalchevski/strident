@@ -1,4 +1,4 @@
-import { CSSProperties, FunctionComponent } from "react";
+import type { CSSProperties, FunctionComponent } from "react";
 
 import theme from "../../utils/theme";
 
@@ -21,6 +21,7 @@ const YoutubeIcon: FunctionComponent<Props> = ({
     height={height}
     viewBox="0 0 576 512"
     style={style}
+    aria-hidden="true"
   >
     <path
       fill={color}

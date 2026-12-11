@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from "react";
+import type { FunctionComponent } from "react";
 import styled from "styled-components";
 
 import Hamburger from "../components/Hamburger";

@@ -1,13 +1,12 @@
-import React, { FunctionComponent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import type { FunctionComponent } from "react";
 import styled, { keyframes } from "styled-components";
-
+import BandcampIcon from "../components/icons/Bandcamp";
 import FacebookIcon from "../components/icons/Facebook";
 import InstagramIcon from "../components/icons/Instagram";
-import BandcampIcon from "../components/icons/Bandcamp";
-import YoutubeIcon from "../components/icons/Youtube";
 import SpotifyIcon from "../components/icons/Spotify";
+import YoutubeIcon from "../components/icons/Youtube";
 
 const fadeIn = keyframes`
   from {

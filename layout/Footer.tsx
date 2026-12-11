@@ -1,11 +1,10 @@
 import Link from "next/link";
 import styled from "styled-components";
-
+import BandcampIcon from "../components/icons/Bandcamp";
 import FacebookIcon from "../components/icons/Facebook";
 import InstagramIcon from "../components/icons/Instagram";
-import BandcampIcon from "../components/icons/Bandcamp";
-import YoutubeIcon from "../components/icons/Youtube";
 import SpotifyIcon from "../components/icons/Spotify";
+import YoutubeIcon from "../components/icons/Youtube";
 
 const FooterWrapper = styled.footer`
   background-color: #070709;

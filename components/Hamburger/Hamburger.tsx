@@ -1,4 +1,4 @@
-import { FunctionComponent, CSSProperties } from "react";
+import type { CSSProperties, FunctionComponent } from "react";
 import styled from "styled-components";
 
 const ToggleButton = styled.button`

@@ -1,12 +1,11 @@
-import React, { FunctionComponent, useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import { type FunctionComponent, useEffect, useState } from "react";
 import styled from "styled-components";
-
-import MobileMenu from "./MobileMenu";
-import DesktopMenu from "./DesktopMenu";
-import SideMenu from "./SideMenu";
-import VisibleOnlyOnDesktop from "../styled/VisibleOnlyOnDesktop";
 import HiddenOnDesktop from "../styled/HiddenOnDesktop";
+import VisibleOnlyOnDesktop from "../styled/VisibleOnlyOnDesktop";
+import DesktopMenu from "./DesktopMenu";
+import MobileMenu from "./MobileMenu";
+import SideMenu from "./SideMenu";
 
 const Nav = styled.header`
   position: sticky;

@@ -1,16 +1,15 @@
-import { useMemo, useState } from "react";
 import Image from "next/image";
+import { useMemo, useState } from "react";
 import styled from "styled-components";
-
+import { buttonStyles } from "../components/Button/Button";
+import Head from "../components/Head";
+import Header from "../components/Header";
+import EuroIcon from "../components/icons/Euro";
+import ShoppingCartIcon from "../components/icons/ShoppingCart";
+import merchandises, { type Merchandise } from "../data/merchandises";
+import { Card, CardAction, CardContent } from "../styled/Card";
 import Container from "../styled/Container";
 import { FilterBar, FilterPill, Grid } from "../styled/Grid";
-import { Card, CardContent, CardAction } from "../styled/Card";
-import Header from "../components/Header";
-import { buttonStyles } from "../components/Button/Button";
-import ShoppingCartIcon from "../components/icons/ShoppingCart";
-import EuroIcon from "../components/icons/Euro";
-import merchandises, { Merchandise } from "../data/merchandises";
-import Head from "../components/Head";
 import { optimizeCloudinary } from "../utils/cloudinary";
 import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 

@@ -1,11 +1,10 @@
 import styled from "styled-components";
-
-import Header from "../components/Header";
-import Container from "../styled/Container";
-import ResponsiveText from "../styled/ResponsiveText";
-import { Card, CardContent } from "../styled/Card";
 import { ButtonLink, ButtonNextLink } from "../components/Button/Button";
 import Head from "../components/Head";
+import Header from "../components/Header";
+import { Card, CardContent } from "../styled/Card";
+import Container from "../styled/Container";
+import ResponsiveText from "../styled/ResponsiveText";
 import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
 const DossierWrapper = styled.div`
@@ -192,9 +191,7 @@ const About = () => (
 
             <Chapter>
               <ChapterYear>2005 – 2019</ChapterYear>
-              <ChapterTitle>
-                On the Aim &amp; March of Plague
-              </ChapterTitle>
+              <ChapterTitle>On the Aim &amp; March of Plague</ChapterTitle>
               <ResponsiveText>
                 Since its inception in 2005, Strident has had three full-length
                 studio albums and a huge number of live performances. The

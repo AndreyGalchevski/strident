@@ -1,7 +1,7 @@
-import { useState, TouchEvent } from "react";
 import Image from "next/image";
+import { type TouchEvent, useState } from "react";
 import styled from "styled-components";
-import { HomeImage } from "../../data/homeImages";
+import type { HomeImage } from "../../data/homeImages";
 import { blurredCloudinary } from "../../utils/cloudinary";
 
 const GalleryContainer = styled.div`
@@ -159,13 +159,13 @@ export default function ImageGallery({ images }: Props) {
 
   const handlePrev = () => {
     setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? images.length - 1 : prevIndex - 1
+      prevIndex === 0 ? images.length - 1 : prevIndex - 1,
     );
   };
 
   const handleNext = () => {
     setCurrentIndex((prevIndex) =>
-      prevIndex === images.length - 1 ? 0 : prevIndex + 1
+      prevIndex === images.length - 1 ? 0 : prevIndex + 1,
     );
   };
 

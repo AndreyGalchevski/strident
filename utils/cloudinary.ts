@@ -12,7 +12,7 @@ const CLOUDINARY_UPLOAD_RE =
  */
 export function optimizeCloudinary(
   url: string,
-  options: CloudinaryOptions = {}
+  options: CloudinaryOptions = {},
 ): string {
   const match = url.match(CLOUDINARY_UPLOAD_RE);
   if (!match) return url;

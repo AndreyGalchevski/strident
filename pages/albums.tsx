@@ -1,13 +1,12 @@
 import Link from "next/link";
 import styled from "styled-components";
-
+import { ButtonLink, ButtonNextLink } from "../components/Button/Button";
+import Head from "../components/Head";
+import Header from "../components/Header";
+import albums from "../data/albums";
+import { Card, CardAction, CardContent } from "../styled/Card";
 import Container from "../styled/Container";
 import { Grid } from "../styled/Grid";
-import { Card, CardAction, CardContent } from "../styled/Card";
-import Header from "../components/Header";
-import Head from "../components/Head";
-import { ButtonLink, ButtonNextLink } from "../components/Button/Button";
-import albums from "../data/albums";
 import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
 const AlbumCard = styled(Card)`

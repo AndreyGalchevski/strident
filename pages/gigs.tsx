@@ -1,18 +1,17 @@
-import { useMemo, useState } from "react";
 import Image from "next/image";
+import { useMemo, useState } from "react";
 import styled from "styled-components";
-
-import { formatDate, formatTime } from "../utils/general";
-import { blurredCloudinary, optimizeCloudinary } from "../utils/cloudinary";
-import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
-import Container from "../styled/Container";
-import { FilterBar, FilterPill, Grid } from "../styled/Grid";
-import { Card, CardContent, CardAction } from "../styled/Card";
+import Head from "../components/Head";
 import Header from "../components/Header";
 import DirectionsIcon from "../components/icons/Directions";
 import EventIcon from "../components/icons/Event";
 import gigs from "../data/gigs";
-import Head from "../components/Head";
+import { Card, CardAction, CardContent } from "../styled/Card";
+import Container from "../styled/Container";
+import { FilterBar, FilterPill, Grid } from "../styled/Grid";
+import { blurredCloudinary, optimizeCloudinary } from "../utils/cloudinary";
+import { formatDate, formatTime } from "../utils/general";
+import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
 type GigFilter = "All" | "2024" | "2023" | "2022" | "2020 & Earlier";
 
@@ -285,7 +284,7 @@ const Gigs = () => {
                   {!isOnline && (
                     <ActionLink
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        `${gig.venue} ${gig.city}`
+                        `${gig.venue} ${gig.city}`,
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

@@ -1,18 +1,17 @@
-import { useState } from "react";
-import { GetStaticPaths, GetStaticProps } from "next";
+import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
+import { useState } from "react";
 import styled from "styled-components";
-
-import Container from "../../styled/Container";
-import { Card, CardContent, CardAction } from "../../styled/Card";
-import Header from "../../components/Header";
 import Button from "../../components/Button";
 import Head from "../../components/Head";
+import Header from "../../components/Header";
 import lyrics, {
   getLyricBySlug,
   getLyricExcerpt,
-  Lyric,
+  type Lyric,
 } from "../../data/lyrics";
+import { Card, CardAction, CardContent } from "../../styled/Card";
+import Container from "../../styled/Container";
 import { buildBreadcrumbJsonLd, SITE_URL } from "../../utils/seo";
 
 const BreadcrumbNav = styled.nav`
@@ -223,7 +222,7 @@ const LyricPage = ({ lyric, trackIndex, prevTrack, nextTrack }: Props) => {
         eyebrow="Official Strident Lyrics"
         title={lyric.name}
         subtitle={`Track ${String(trackIndex + 1).padStart(2, "0")} of ${String(
-          lyrics.length
+          lyrics.length,
         ).padStart(2, "0")} from Strident's official lyric sheet.`}
       />
 

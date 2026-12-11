@@ -1,4 +1,4 @@
-import { CSSProperties, FunctionComponent } from "react";
+import type { CSSProperties, FunctionComponent } from "react";
 
 import theme from "../../utils/theme";
 
@@ -21,6 +21,7 @@ const BandcampIcon: FunctionComponent<Props> = ({
     height={height}
     viewBox="0 0 448 512"
     style={style}
+    aria-hidden="true"
   >
     <path
       fill={color}

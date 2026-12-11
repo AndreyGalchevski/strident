@@ -1,11 +1,10 @@
 import type { AppProps } from "next/app";
+import { Barlow, Oswald, Share_Tech_Mono } from "next/font/google";
 import { ThemeProvider } from "styled-components";
-import { Oswald, Barlow, Share_Tech_Mono } from "next/font/google";
-
-import Navbar from "../layout/Navbar";
 import Footer from "../layout/Footer";
-import theme from "../utils/theme";
+import Navbar from "../layout/Navbar";
 import GlobalStyles from "../styled/GlobalStyles";
+import theme from "../utils/theme";
 
 const oswald = Oswald({
   subsets: ["latin"],
@@ -27,7 +26,9 @@ const shareTechMono = Share_Tech_Mono({
 
 const StridentApp = ({ Component, pageProps }: AppProps) => (
   <ThemeProvider theme={theme}>
-    <div className={`${oswald.variable} ${barlow.variable} ${shareTechMono.variable}`}>
+    <div
+      className={`${oswald.variable} ${barlow.variable} ${shareTechMono.variable}`}
+    >
       <style jsx global>{`
         :root {
           --font-display: ${oswald.style.fontFamily};
