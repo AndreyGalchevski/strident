@@ -9,6 +9,66 @@ export interface Gig {
 }
 
 const gigs: Array<Gig> = [
+    {
+    name: "Hanukill",
+    venue: "Blaze bar",
+    address: "Hillel 23",
+    city: "Jerusalem",
+    date: "2026-12-12T19:00:00Z",
+    fbEvent: "https://www.facebook.com/events/8470402013043601/",
+    image:
+      "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021676/strident/prod/gigs/hanukill.jpg",
+  },
+    {
+    name: "Summer thrash metal bash",
+    venue: "Tmuna",
+    address: "Soncino 8",
+    city: "Tel Aviv",
+    date: "2026-08-20T18:30:00Z",
+    fbEvent: "https://www.facebook.com/events/2093720364515755",
+    image:
+      "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021677/strident/prod/gigs/summer_bash.jpg",
+  },
+    {
+    name: "Nuclear killzone",
+    venue: "The zone",
+    address: "Ha-Rekhev 13",
+    city: "Tel Aviv",
+    date: "2026-05-30T18:00:00Z",
+    fbEvent: "https://www.facebook.com/events/982889574665152",
+    image:
+      "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021677/strident/prod/gigs/nuclear_killzone.jpg",
+  },
+    {
+    name: "ICE CREAM BLOODY GORE",
+    venue: "Tmuna",
+    address: "Soncino 8",
+    city: "Tel Aviv",
+    date: "2025-06-23T18:30:00Z",
+    fbEvent: "https://www.facebook.com/events/1047694627259830/",
+    image:
+      "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021677/strident/prod/gigs/ice_cream_bloody_gore.jpg",
+  },
+    {
+    name: "Beer sheva metal meeting 2025",
+    venue: "Music City",
+    address: "HaChita 1",
+    city: "Beer sheva",
+    date: "2025-04-02T14:30:00Z",
+    fbEvent: "https://www.facebook.com/events/1139436677889648/",
+    image:
+      "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021677/strident/prod/gigs/beer_sheva_meeting_2025.jpg",
+  },
+    {
+    name: "Thrashamania",
+    venue: "Hameretz2",
+    address: "Hameretz 4",
+    city: "Tel Aviv",
+    date: "2025-02-25T15:00:00Z",
+    fbEvent: "https://www.facebook.com/events/4054192741575136",
+    image:
+      "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021677/strident/prod/gigs/thrashamania_10_anniversary.jpg",
+  },
   {
     name: "Festikasach",
     venue: "Yellow Submarine",

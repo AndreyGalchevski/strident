@@ -13,9 +13,30 @@ import { blurredCloudinary, optimizeCloudinary } from "../utils/cloudinary";
 import { formatDate, formatTime } from "../utils/general";
 import { buildBreadcrumbJsonLd, SITE_URL } from "../utils/seo";
 
-type GigFilter = "All" | "2024" | "2023" | "2022" | "2020 & Earlier";
+const EARLIER_CUTOFF_YEAR = 2020;
+const EARLIER_FILTER = `${EARLIER_CUTOFF_YEAR} & Earlier` as const;
 
-const filters: GigFilter[] = ["All", "2024", "2023", "2022", "2020 & Earlier"];
+type GigFilter = "All" | typeof EARLIER_FILTER | `${number}`;
+
+const gigYears: `${number}`[] = Array.from(
+  new Set(
+    gigs
+      .map((gig) => new Date(gig.date).getUTCFullYear())
+      .filter((year) => year > EARLIER_CUTOFF_YEAR),
+  ),
+)
+  .sort((a, b) => b - a)
+  .map((year): `${number}` => `${year}`);
+
+const hasEarlierGigs = gigs.some(
+  (gig) => new Date(gig.date).getUTCFullYear() <= EARLIER_CUTOFF_YEAR,
+);
+
+const filters: GigFilter[] = [
+  "All",
+  ...gigYears,
+  ...(hasEarlierGigs ? ([EARLIER_FILTER] as const) : []),
+];
 
 const GigCard = styled(Card)`
   &:hover {
@@ -190,8 +211,8 @@ const Gigs = () => {
   const filteredGigs = useMemo(() => {
     if (selectedFilter === "All") return gigs;
     return gigs.filter((gig) => {
-      const year = new Date(gig.date).getFullYear();
-      if (selectedFilter === "2020 & Earlier") return year <= 2020;
+      const year = new Date(gig.date).getUTCFullYear();
+      if (selectedFilter === EARLIER_FILTER) return year <= EARLIER_CUTOFF_YEAR;
       return String(year) === selectedFilter;
     });
   }, [selectedFilter]);
@@ -215,6 +236,8 @@ const Gigs = () => {
           <FilterPill
             key={filter}
             type="button"
+            role="tab"
+            aria-selected={selectedFilter === filter}
             $active={selectedFilter === filter}
             onClick={() => setSelectedFilter(filter)}
           >
