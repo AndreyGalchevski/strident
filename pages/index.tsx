@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styled from "styled-components";
+import { Temporal } from "temporal-polyfill";
 import { ButtonNextLink } from "../components/Button/Button";
 import Head from "../components/Head";
 import ImageGallery from "../components/ImageGallery";
@@ -255,11 +256,13 @@ const latestGigs = gigs.slice(0, 3);
 const featuredVideo = videos[0];
 
 function getDateParts(iso: string) {
-  const d = new Date(iso);
+  const zdt = Temporal.Instant.from(iso).toZonedDateTimeISO(
+    Temporal.Now.timeZoneId(),
+  );
   return {
-    month: new Intl.DateTimeFormat("en-US", { month: "short" }).format(d),
-    day: String(d.getDate()).padStart(2, "0"),
-    year: String(d.getFullYear()),
+    month: zdt.toPlainDate().toLocaleString("en-US", { month: "short" }),
+    day: String(zdt.day).padStart(2, "0"),
+    year: String(zdt.year),
   };
 }
 

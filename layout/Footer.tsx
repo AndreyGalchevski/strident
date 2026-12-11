@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styled from "styled-components";
+import { Temporal } from "temporal-polyfill";
 import BandcampIcon from "../components/icons/Bandcamp";
 import FacebookIcon from "../components/icons/Facebook";
 import InstagramIcon from "../components/icons/Instagram";
@@ -215,7 +216,9 @@ const Footer = () => (
       </TopRow>
 
       <BottomRow>
-        <span>© {new Date().getFullYear()} Strident. All rights reserved.</span>
+        <span>
+          © {Temporal.Now.plainDateISO().year} Strident. All rights reserved.
+        </span>
         <PressLink href="/Strident%20Press%20Kit%202023.pdf" download>
           Download Press Kit (PDF)
         </PressLink>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import styled from "styled-components";
+import { Temporal } from "temporal-polyfill";
 import Head from "../components/Head";
 import Header from "../components/Header";
 import DirectionsIcon from "../components/icons/Directions";
@@ -18,10 +19,14 @@ const EARLIER_FILTER = `${EARLIER_CUTOFF_YEAR} & Earlier` as const;
 
 type GigFilter = "All" | typeof EARLIER_FILTER | `${number}`;
 
+function getGigUtcYear(iso: string): number {
+  return Temporal.Instant.from(iso).toZonedDateTimeISO("UTC").year;
+}
+
 const gigYears: `${number}`[] = Array.from(
   new Set(
     gigs
-      .map((gig) => new Date(gig.date).getUTCFullYear())
+      .map((gig) => getGigUtcYear(gig.date))
       .filter((year) => year > EARLIER_CUTOFF_YEAR),
   ),
 )
@@ -29,7 +34,7 @@ const gigYears: `${number}`[] = Array.from(
   .map((year): `${number}` => `${year}`);
 
 const hasEarlierGigs = gigs.some(
-  (gig) => new Date(gig.date).getUTCFullYear() <= EARLIER_CUTOFF_YEAR,
+  (gig) => getGigUtcYear(gig.date) <= EARLIER_CUTOFF_YEAR,
 );
 
 const filters: GigFilter[] = [
@@ -211,7 +216,7 @@ const Gigs = () => {
   const filteredGigs = useMemo(() => {
     if (selectedFilter === "All") return gigs;
     return gigs.filter((gig) => {
-      const year = new Date(gig.date).getUTCFullYear();
+      const year = getGigUtcYear(gig.date);
       if (selectedFilter === EARLIER_FILTER) return year <= EARLIER_CUTOFF_YEAR;
       return String(year) === selectedFilter;
     });
@@ -253,7 +258,7 @@ const Gigs = () => {
 
       <Grid $minWidth="320px">
         {filteredGigs.map((gig) => {
-          const dateObj = new Date(gig.date);
+          const gigInstant = Temporal.Instant.from(gig.date);
           const isOnline = gig.city.toLowerCase() === "web";
 
           return (
@@ -279,7 +284,7 @@ const Gigs = () => {
               <CardContent>
                 <DateRibbon>
                   <DateBadge dateTime={gig.date}>
-                    {formatDate(dateObj)} • {formatTime(dateObj)}
+                    {formatDate(gigInstant)} • {formatTime(gigInstant)}
                   </DateBadge>
                   <CityTag>{gig.city}</CityTag>
                 </DateRibbon>
