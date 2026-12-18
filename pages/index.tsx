@@ -15,7 +15,7 @@ import { Grid, SectionHeader, SectionTitle } from "../styled/Grid";
 import ResponsiveText from "../styled/ResponsiveText";
 
 const HERO_IMAGE_URL =
-  "https://res.cloudinary.com/dqvimfd8b/image/upload/f_auto,q_auto,w_1600,c_limit/v1571406645/strident/prod/home/1.jpg";
+  "https://res.cloudinary.com/dqvimfd8b/image/upload/f_auto,q_auto,w_1600,c_limit/v1571406645/strident/prod/home/IMG_7821.jpg";
 
 const HeroSection = styled.section`
   position: relative;
