@@ -9,7 +9,27 @@ export interface Gig {
 }
 
 const gigs: Array<Gig> = [
-    {
+  {
+    name: "Metal meeting Beer Sheva 2027",
+    venue: "Music city",
+    address: "Cinema city",
+    city: "Beer Sheva",
+    date: "2027-02-04T14:30:00Z",
+    fbEvent: "",
+    image:
+      "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797616743/strident/prod/gigs/metal_meeting_beer_sheva_2027.jpg",
+  },
+  {
+    name: "No To Morrrow",
+    venue: "Lemmy bar",
+    address: "Yedidya Frenkel 13",
+    city: "Tel Aviv",
+    date: "2027-01-09T18:00:00Z",
+    fbEvent: "https://www.facebook.com/events/1191193656996103/",
+    image:
+      "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797616744/strident/prod/gigs/No_to_morrow.jpg",
+  },
+  {
     name: "Hanukill",
     venue: "Blaze bar",
     address: "Hillel 23",
@@ -19,7 +39,7 @@ const gigs: Array<Gig> = [
     image:
       "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021676/strident/prod/gigs/hanukill.jpg",
   },
-    {
+  {
     name: "Summer thrash metal bash",
     venue: "Tmuna",
     address: "Soncino 8",
@@ -29,7 +49,7 @@ const gigs: Array<Gig> = [
     image:
       "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021677/strident/prod/gigs/summer_bash.jpg",
   },
-    {
+  {
     name: "Nuclear killzone",
     venue: "The zone",
     address: "Ha-Rekhev 13",
@@ -39,7 +59,7 @@ const gigs: Array<Gig> = [
     image:
       "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021677/strident/prod/gigs/nuclear_killzone.jpg",
   },
-    {
+  {
     name: "ICE CREAM BLOODY GORE",
     venue: "Tmuna",
     address: "Soncino 8",
@@ -49,7 +69,7 @@ const gigs: Array<Gig> = [
     image:
       "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021677/strident/prod/gigs/ice_cream_bloody_gore.jpg",
   },
-    {
+  {
     name: "Beer sheva metal meeting 2025",
     venue: "Music City",
     address: "HaChita 1",
@@ -59,7 +79,7 @@ const gigs: Array<Gig> = [
     image:
       "https://res.cloudinary.com/dqvimfd8b/image/upload/v1797021677/strident/prod/gigs/beer_sheva_meeting_2025.jpg",
   },
-    {
+  {
     name: "Thrashamania",
     venue: "Hameretz2",
     address: "Hameretz 4",
